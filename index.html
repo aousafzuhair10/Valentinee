@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine for Juliet</title>
+    <style>
+        body {
+            /* Background matches the soft pink gradient in the video */
+            background: linear-gradient(180deg, #ffcde0 0%, #ffffff 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            text-align: center;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #d81b60;
+            font-size: 2.2rem;
+            margin: 10px 0;
+        }
+
+        .quote {
+            color: #880e4f;
+            font-style: italic;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            height: 100px; /* Space for button to move */
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        #yesBtn {
+            background-color: #e91e63;
+            color: white;
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+        }
+
+        #noBtn {
+            background-color: white;
+            color: #333;
+            border: 1px solid #ddd;
+            position: relative;
+        }
+
+        /* Success elements from the end of the video */
+        .success-content { display: none; }
+        .success-img { width: 100%; max-width: 300px; border-radius: 15px; margin-top: 20px; }
+
+        /* Flower falling effect */
+        .flower {
+            position: fixed;
+            top: -50px;
+            font-size: 2rem;
+            animation: fall linear forwards;
+        }
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.myinstants.com/media/sounds/christina-perri-a-thousand-years-official-video.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="card" id="mainCard">
+        <div id="askSection">
+            <h1>❤️ Juliet ❤️</h1>
+            <h1>Will you be my Valentine? 💖</h1>
+            <p class="quote">"Every moment with you feels like a dream come true..."</p>
+            
+            <div class="btn-container">
+                <button id="yesBtn" onclick="celebrate()">Yes!</button>
+                <button id="noBtn" onmouseover="dodge()" onclick="dodge()">No</button>
+            </div>
+        </div>
+
+        <div id="successSection" class="success-content">
+            <h1>Yay! 🎊</h1>
+            <h1>I knew you'd say yes!</h1>
+            <img class="success-img" src="https://media.giphy.com/media/KztT2c4u8mYYUiCiK4/giphy.gif">
+            <p>I love you for a thousand years... ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        // Exact order of messages from your video
+        const messages = [
+            "Wait... are you sure?",
+            "Really?",
+            "Try again!",
+            "You sure?",
+            "Haha nice try!",
+            "No escape!",
+            "Nice try 😉",
+            "You can't escape love 💖",
+            "Still no? Really? 😂",
+            "You're testing my patience 🤨",
+            "Nope, not happening 🚫"
+        ];
+        
+        let msgIndex = 0;
+
+        function dodge() {
+            const noBtn = document.getElementById('noBtn');
+            
+            // 1. Change the text
+            noBtn.innerText = messages[msgIndex];
+            msgIndex = (msgIndex + 1) % messages.length;
+
+            // 2. Teleport to a random position
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = "fixed";
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px';
+        }
+
+        function createFlower() {
+            const f = document.createElement('div');
+            const petals = ['🌸', '🌹', '🌺', '🌷', '🌼'];
+            f.className = 'flower';
+            f.innerText = petals[Math.floor(Math.random() * petals.length)];
+            f.style.left = Math.random() * 100 + "vw";
+            f.style.animationDuration = (Math.random() * 2 + 3) + "s";
+            document.body.appendChild(f);
+            setTimeout(() => f.remove(), 5000);
+        }
+
+        function celebrate() {
+            // Play music
+            document.getElementById('bgMusic').play();
+
+            // Switch views to the final video scene
+            document.getElementById('askSection').style.display = 'none';
+            document.getElementById('successSection').style.display = 'block';
+            document.body.style.background = "#ffc1e3";
+
+            // Start flower rain
+            setInterval(createFlower, 150);
+        }
+    </script>
+</body>
+</html>
